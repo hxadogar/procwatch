@@ -1,0 +1,15 @@
+api_addr: 127.0.0.1:8091
+
+process:
+  name: demo-http
+  command: /bin/sh
+  args: -c,python3 -m http.server 8080
+  health: http://127.0.0.1:8080
+  restart_delay: 2s
+
+process:
+  name: worker
+  command: /bin/sh
+  args: -c,sleep 30
+  health: exec:true
+  restart_delay: 5s
