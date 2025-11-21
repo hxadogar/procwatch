@@ -11,6 +11,7 @@ A lightweight process supervisor with health monitoring, restart backoff, and a 
 - Automatic restart with per-process backoff
 - Signal-aware shutdown using `SIGINT` and `SIGTERM`
 - JSON status API at `/status`
+- Stable, name-sorted status output for easier polling and diffing
 - Small, readable config format
 
 ## Build

@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"os/exec"
+	"sort"
 	"sync"
 	"syscall"
 	"time"
@@ -68,6 +69,9 @@ func (s *Supervisor) Status() []ProcessStatus {
 	for _, status := range s.statuses {
 		out = append(out, status)
 	}
+	sort.Slice(out, func(i, j int) bool {
+		return out[i].Name < out[j].Name
+	})
 	return out
 }
 
